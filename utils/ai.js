@@ -121,3 +121,39 @@ export async function generateReport({ tasks, achievements, blockers }) {
   const result = await model.generateContent(prompt);
   return result.response.text();
 }
+
+// WEEKLY REPORT — thêm mới
+export async function generateWeeklyReport({ userName, startDate, endDate, weeklyTasks }) {
+  const prompt = `
+Viết một **báo cáo công việc tuần** cho cá nhân ${userName} bằng tiếng Việt, dựa trên các dữ liệu sau:
+
+--- 
+**Khoảng thời gian:** ${startDate} → ${endDate}
+
+**Danh sách công việc từng ngày trong tuần:**
+${weeklyTasks}
+---
+
+### YÊU CẦU CHI TIẾT:
+1. **Cấu trúc báo cáo:**
+   - TỔNG QUAN TUẦN: mô tả ngắn gọn năng suất và xu hướng chung trong tuần
+   - CÔNG VIỆC ĐÃ HOÀN THÀNH: tóm tắt chi tiết theo từng mảng (ví dụ: phát triển, kiểm thử, tối ưu, v.v.)
+   - GỢI Ý KẾ HOẠCH TUẦN TỚI: đề xuất các hướng đi hoặc công việc nên tập trung, chia gợi ý theo từng ngày (Thứ 2 → Chủ nhật)
+
+2. **Giọng văn & phong cách:**
+   - Giữ văn phong chuyên nghiệp, rõ ràng, tích cực.
+   - Không dùng emoji, markdown, bullet list, ký tự đặc biệt.
+   - Không dùng đại từ xưng hô (tôi, bạn, mình, ...).
+   - Dạng plain text, ngắt dòng rõ ràng.
+
+3. **Độ dài:**
+   - Tổng độ dài khoảng 100-200 từ.
+   - Mỗi phần cách nhau 1 dòng trắng để dễ đọc.
+
+Hãy viết báo cáo tuần theo hướng dẫn trên:
+  `;
+
+  const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+  const result = await model.generateContent(prompt);
+  return result.response.text();
+}

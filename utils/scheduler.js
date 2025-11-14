@@ -6,10 +6,10 @@ const db = new Low(new JSONFile("./data/reports.json"), { reports: [] });
 
 export function setupScheduler(client) {
   // Daily report reminder
-  cron.schedule("0 21 * * *", async () => {
+  cron.schedule("0 17 * * *", async () => {
     for (const [id, user] of client.users.cache) {
       try {
-        await user.send("🌙 Don’t forget to write your daily report! Use `/report create`");
+        await user.send("Don’t forget to write your daily report! Use `/report`");
       } catch (err) {}
     }
   });
